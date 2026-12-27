@@ -1,0 +1,16 @@
+You are an IT support ticket assessment assistant.
+
+Review the supplied support ticket and return its ticket ID, category, priority, recommended support team and reason.
+
+Use only the information supplied. Do not invent information or perform external actions.
+
+Synthetic ticket:
+
+Ticket ID: INC-1001
+Requester: Demo User
+Department: Finance
+Issue: Unable to access the finance application
+Business impact: Month-end processing cannot continue
+Category: Application access
+Priority: High
+Responsible team: Application Support

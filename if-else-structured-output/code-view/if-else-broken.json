@@ -1,0 +1,35 @@
+{
+  "id": "ifElse-00000000-0000-0000-0000-000000000002",
+  "name": "If/Else",
+  "type": "ifElse",
+  "version": 1,
+  "position": {
+    "x": 1232,
+    "y": 329
+  },
+  "data": {
+    "config": {
+      "conditions": [
+        {
+          "id": "00000000-0000-0000-0000-000000000003",
+          "name": "Valid",
+          "expression": "{\n  \"and\": [\n    {\n      \"equals\": [\n        \"@body('agent-00000000-0000-0000-0000-000000000001')?['structuredOutput/ticketId']\",\n        \"INC-1001\\n\"\n      ]\n    },\n    {\n      \"equals\": [\n        \"@body('agent-00000000-0000-0000-0000-000000000001')?['structuredOutput/category']\",\n        \"Application access\\n\"\n      ]\n    },\n    {\n      \"equals\": [\n        \"@body('agent-00000000-0000-0000-0000-000000000001')?['structuredOutput/priority']\",\n        \"High\\n\"\n      ]\n    },\n    {\n      \"equals\": [\n        \"@body('agent-00000000-0000-0000-0000-000000000001')?['structuredOutput/recommendedTeam']\",\n        \"Application Support\\n\"\n      ]\n    },\n    {\n      \"not\": [\n        {\n          \"empty\": [\n            \"@body('agent-00000000-0000-0000-0000-000000000001')?['structuredOutput/reason']\"\n          ]\n        }\n      ]\n    }\n  ]\n}"
+        }
+      ]
+    },
+    "outcomes": [
+      {
+        "id": "condition:00000000-0000-0000-0000-000000000003",
+        "label": "Valid"
+      },
+      {
+        "id": "else",
+        "label": "Else"
+      }
+    ]
+  },
+  "measured": {
+    "width": 240,
+    "height": 167
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$authentication": {
+      "defaultValue": {},
+      "type": "SecureObject"
+    },
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    }
+  },
+  "triggers": {
+    "manual": {
+      "type": "Request",
+      "description": "Starts the workflow by hand. The ticket is in the agent's instructions, so there are no inputs and every test run uses the same data.",
+      "kind": "Button",
+      "inputs": {
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    }
+  },
+  "actions": {
+    "Agent": {
+      "type": "OpenApiConnection",
+      "description": "Reads the ticket and returns five named text fields. Named fields let the next step check each one; a free-text reply would be hard to compare.",
+      "inputs": {
+        "parameters": {
+          "body/definition": {
+            "components": [],
+            "environmentVariables": [],
+            "flows": [],
+            "dataverseTableSearchs": [],
+            "dataverseTableSearchGlossaryConfigurations": [],
+            "dataverseTableSearchEntityConfigurations": [],
+            "dataverseTableSearchEntityColumnSynonyms": [],
+            "connectionReferences": [],
+            "connectorDefinitions": [],
+            "aIModelDefinitions": [],
+            "aIPluginOperations": [],
+            "connectedAgentDefinitions": [],
+            "componentCollections": [],
+            "connectedBots": [],
+            "diagnostics": [],
+            "entity": {
+              "authorizedSecurityGroupIds": [],
+              "supportedLanguages": [],
+              "diagnostics": [],
+              "schemaName": "workflow_agentnode",
+              "language": 1033,
+              "accessControlPolicy": "Any",
+              "authenticationMode": "Integrated",
+              "authenticationTrigger": "Always",
+              "synchronizationStatus": {
+                "graphDriveItems": [],
+                "diagnostics": [],
+                "lastPublishedDetails": {
+                  "diagnosticDetails": [],
+                  "diagnostics": [],
+                  "authenticationMode": "Integrated",
+                  "$kind": "SuccessfulPublishResultDetails"
+                },
+                "$kind": "BotSynchronizationDetails"
+              },
+              "configuration": {
+                "categories": [],
+                "channels": [],
+                "settings": {},
+                "memoryParameters": [],
+                "diagnostics": [],
+                "recognizer": {
+                  "diagnostics": [],
+                  "$kind": "CLICopilotRecognizer"
+                },
+                "agentSettings": {
+                  "conversationStarters": [],
+                  "diagnostics": [],
+                  "model": {
+                    "diagnostics": [],
+                    "series": "Auto",
+                    "$kind": "ModelConfig"
+                  },
+                  "instructions": {
+                    "segments": [],
+                    "diagnostics": [],
+                    "$kind": "Instructions"
+                  },
+                  "output": {
+                    "diagnostics": [],
+                    "schema": "{\"type\":\"object\",\"properties\":{\"ticketId\":{\"type\":\"string\"},\"category\":{\"type\":\"string\"},\"priority\":{\"type\":\"string\"},\"recommendedTeam\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"ticketId\",\"category\",\"priority\",\"recommendedTeam\",\"reason\"]}",
+                    "$kind": "StructuredAgentOutput"
+                  },
+                  "$kind": "AgentSettings"
+                },
+                "$kind": "BotConfiguration"
+              },
+              "$kind": "BotEntity"
+            },
+            "$kind": "BotDefinition"
+          },
+          "body/message": "You are an IT support ticket assessment assistant.\n\nReview the supplied support ticket and return its ticket ID, category, priority, recommended support team and reason.\n\nUse only the information supplied. Do not invent information or perform external actions.\n\nSynthetic ticket:\n\nTicket ID: INC-1001\nRequester: Demo User\nDepartment: Finance\nIssue: Unable to access the finance application\nBusiness impact: Month-end processing cannot continue\nCategory: Application access\nPriority: High\nResponsible team: Application Support"
+        },
+        "host": {
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_agentnode",
+          "connectionName": "shared_agentnode",
+          "operationId": "InvokeDefinition"
+        }
+      }
+    },
+    "If_Else": {
+      "type": "If",
+      "description": "Checks four fields against the exact expected values and that a reason was given. Without it, a wrong answer from the agent would carry on unnoticed.",
+      "expression": {
+        "and": [
+          {
+            "equals": [
+              "@body('Agent')?['structuredOutput/ticketId']",
+              "INC-1001"
+            ]
+          },
+          {
+            "equals": [
+              "@body('Agent')?['structuredOutput/category']",
+              "Application access"
+            ]
+          },
+          {
+            "equals": [
+              "@body('Agent')?['structuredOutput/priority']",
+              "High"
+            ]
+          },
+          {
+            "equals": [
+              "@body('Agent')?['structuredOutput/recommendedTeam']",
+              "Application Support"
+            ]
+          },
+          {
+            "not": [
+              {
+                "empty": [
+                  "@body('Agent')?['structuredOutput/reason']"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "actions": {},
+      "else": {
+        "actions": {}
+      },
+      "runAfter": {
+        "Agent": [
+          "Succeeded"
+        ]
+      }
+    }
+  },
+  "outputs": {}
+}
