@@ -2,7 +2,7 @@
 
 A Microsoft 365 Copilot plugin that checks a Power Platform solution before it's deployed. It has one agent, a Solution Review skill and a connector to Microsoft's public Learn MCP server. It only reviews; it can't approve or deploy anything.
 
-The [article](https://gontor.co.uk/work-iq-dev-tools-power-platform-governance-plugin/) covers the build and the tests. I ran it on 19 December 2026 with wiqd 1.4.0.
+The [article](https://gontor.co.uk/blog/work-iq-dev-tools-power-platform-governance-plugin/) covers the build and the tests. I ran it on 19 December 2026 with wiqd 1.4.0.
 
 **Test it in the host you plan to use.** In Cowork the plugin used the connector and followed the skill. In Copilot chat the agent never called the connector, and it ignored the skill on two checks.
 
