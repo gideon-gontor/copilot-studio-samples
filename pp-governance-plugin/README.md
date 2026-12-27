@@ -39,3 +39,7 @@ Raise `version` in `manifest.json` each time you provision again, or it fails. P
 - `appPackage/instruction.txt` is what the agent is told to do, and what it must not do.
 - `appPackage/skills/solution-review/SKILL.md` has the review steps: publisher, naming, environment variables, connection references and managed state.
 - `appPackage/manifest.json` registers the agent, the skill and the connector.
+
+## Licence
+
+[MIT](../LICENSE). The project scaffold comes from the Microsoft 365 Agents Toolkit, also under MIT: see [LICENSE-MICROSOFT.txt](LICENSE-MICROSOFT.txt).
