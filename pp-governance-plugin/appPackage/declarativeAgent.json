@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
+  "version": "v1.8",
+  "name": "PP Governance Assistant${{APP_NAME_SUFFIX}}",
+  "description": "Reviews Power Platform solutions for deployment readiness and explains governance rules, grounded in Microsoft Learn.",
+  "instructions": "$[file('instruction.txt')]",
+  "conversation_starters": [
+    {
+      "title": "Review my solution",
+      "text": "Review my solution ContosoExpenses before it goes to test."
+    },
+    {
+      "title": "Environment variables",
+      "text": "Which settings in my solution should be environment variables?"
+    },
+    {
+      "title": "Connection references",
+      "text": "Why should my flows use connection references?"
+    }
+  ]
+}
