@@ -24,7 +24,7 @@ To see what a fault looks like, run it on the condition from my first build. It 
 
 ## Import the workflow
 
-You need a non-production environment with Dataverse and some Copilot Credits. My two test runs cost 12.83 and 3.95 credits.
+You need a non-production environment with Dataverse, the **Environment Maker** role in it and some Copilot Credits. My two test runs cost 12.83 and 3.95 credits.
 
 1. Download [IfElseStructuredOutput_1_0_0_0.zip](solution/IfElseStructuredOutput_1_0_0_0.zip). Don't unzip it.
 2. In [Power Apps](https://make.powerapps.com), choose your environment, then **Solutions** > **Import solution**. Browse to the file and select **Next** twice.
@@ -70,7 +70,7 @@ Both branches are empty, so nothing happens after the check. Add your own steps 
 - `code-view/` has the If/Else step as Code view showed it, before and after the fix.
 - `workflow-definition.json` is the finished workflow. I took out the designer layout and connection details, and added a note to each step saying why it's there.
 
-I ran both tests on 12 December 2026 in a demonstration tenant. On 27 December I imported the package through Power Apps into two environments there, one with an Agent connection and one without. I ran it in both without changing anything, and it took **Valid** each time. The IDs in these files are placeholders.
+I ran both tests on 12 December 2026 in a demonstration tenant. On 27 December I imported the package through Power Apps into two environments there, one with an Agent connection and one without. I ran it in both without changing anything, and it took **Valid** each time. Those imports were as an admin. I also imported it through the API as a user whose only role was Environment Maker. That worked, but I haven't tested the Power Apps screens or a run as that user. The IDs in these files are placeholders.
 
 ## Licence
 
