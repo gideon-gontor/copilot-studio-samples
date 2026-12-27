@@ -27,10 +27,12 @@ To see what a fault looks like, run it on the condition from my first build. It 
 You need a non-production environment with Dataverse and some Copilot Credits. My two test runs cost 12.83 and 3.95 credits.
 
 1. Download [IfElseStructuredOutput_1_0_0_0.zip](solution/IfElseStructuredOutput_1_0_0_0.zip). Don't unzip it.
-2. In [Power Apps](https://make.powerapps.com), choose your environment, then **Solutions** > **Import solution**, and pick the file. If it asks for a connection, you can choose one there or in step 4.
-3. In Copilot Studio, switch to the same environment, open **Workflows** and select **Support ticket check (If-Else sample)**. It arrives as a draft.
-4. Select the **Agent** step. If **Connection** says **Not connected**, open it and pick a connection or create one.
-5. Save, publish and run. It should take **Valid**.
+2. In [Power Apps](https://make.powerapps.com), choose your environment, then **Solutions** > **Import solution**. Browse to the file and select **Next** twice.
+3. On the **Connections** page, check that **Agent** has a green tick. If it doesn't, open its menu and add a connection. Select **Import** and wait for the green "imported successfully" bar.
+4. In Copilot Studio, switch to the same environment, open **Workflows** and select **Support ticket check (If-Else sample)**. It should already say **Published**.
+5. Select **Run**. It should take **Valid**.
+
+The Agent step may say **Not connected** even though you chose a connection during the import. Mine did, and it still ran. If yours arrives as a draft or the run fails, pick a connection in the Agent step, then save, publish and run again.
 
 **If Publish is greyed out,** open **Review**. In one of my environments a data policy blocked the Agent connector, so the workflow imported but couldn't be published. An admin has to allow the connector.
 
@@ -68,7 +70,7 @@ Both branches are empty, so nothing happens after the check. Add your own steps 
 - `code-view/` has the If/Else step as Code view showed it, before and after the fix.
 - `workflow-definition.json` is the finished workflow. I took out the designer layout and connection details, and added a note to each step saying why it's there.
 
-I ran both tests on 12 December 2026 in a demonstration tenant. On 27 December I imported the package there and ran it once, and it took **Valid**. The IDs in these files are placeholders.
+I ran both tests on 12 December 2026 in a demonstration tenant. On 27 December I imported the package there through Power Apps and ran it without changing anything, and it took **Valid**. The IDs in these files are placeholders.
 
 ## Licence
 
