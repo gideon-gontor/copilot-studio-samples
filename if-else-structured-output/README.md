@@ -22,11 +22,21 @@ To see what a fault looks like, run it on the condition from my first build. It 
 ./Find-HiddenLineBreaks.ps1 -Path ./code-view/if-else-broken.json
 ```
 
-## Build the workflow
+## Import the workflow
 
-These files are for reading and copying. I haven't packaged them as a solution, so you can't import them.
+You need a non-production environment with Dataverse and some Copilot Credits. My two test runs cost 12.83 and 3.95 credits.
 
-You need a non-production Copilot Studio environment and some Copilot Credits. My two test runs cost 12.83 and 3.95 credits.
+1. Download [IfElseStructuredOutput_1_0_0_0.zip](solution/IfElseStructuredOutput_1_0_0_0.zip). Don't unzip it.
+2. In [Power Apps](https://make.powerapps.com), choose your environment, then **Solutions** > **Import solution**, and pick the file. If it asks for a connection, you can choose one there or in step 4.
+3. In Copilot Studio, switch to the same environment, open **Workflows** and select **Support ticket check (If-Else sample)**. It arrives as a draft.
+4. Select the **Agent** step. If **Connection** says **Not connected**, open it and pick a connection or create one.
+5. Save, publish and run. It should take **Valid**.
+
+**If Publish is greyed out,** open **Review**. In one of my environments a data policy blocked the Agent connector, so the workflow imported but couldn't be published. An admin has to allow the connector.
+
+It's an unmanaged solution, so you can edit everything in it. Deleting the solution leaves the workflow behind, so delete that as well when you've finished.
+
+## Or build it yourself
 
 1. Create a workflow with a **Manual** trigger and no inputs.
 2. Add an **Agent** step and choose **New agent for this workflow**. Remove the Work IQ tool, and leave Knowledge, Request human assistance and Web search off.
@@ -43,18 +53,22 @@ You need a non-production Copilot Studio environment and some Copilot Credits. M
    | reason | Is not empty | |
 
 6. Check the condition with the script, then save, publish and run. It should take **Valid**.
-7. For the opposite test, change the last line of the instructions to `Responsible team: Service Desk`, then publish and run again. It should take **Else**. Change the line back afterwards.
+
+## Test the other branch
+
+Change the last line of the instructions to `Responsible team: Service Desk`, then save, publish and run again. It should take **Else**. Change the line back afterwards.
 
 Both branches are empty, so nothing happens after the check. Add your own steps to each one.
 
 ## Where things are
 
+- `solution/` has the package to import. It has a note under each step saying why it's there.
 - `Find-HiddenLineBreaks.ps1` is the check.
 - `agent-instructions.txt` and `output-schema.json` are the agent's instructions and its five fields.
 - `code-view/` has the If/Else step as Code view showed it, before and after the fix.
 - `workflow-definition.json` is the finished workflow. I took out the designer layout and connection details, and added a note to each step saying why it's there.
 
-I ran both tests on 12 December 2026 in a demonstration tenant. The IDs in these files are placeholders.
+I ran both tests on 12 December 2026 in a demonstration tenant. On 27 December I imported the package there and ran it once, and it took **Valid**. The IDs in these files are placeholders.
 
 ## Licence
 
